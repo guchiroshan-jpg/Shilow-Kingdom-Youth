@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Righteousness Exalts a Nation | Modern Urban Style</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .scripture {
+            font-style: italic;
+            font-size: 1.1rem;
+            background-color: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+            font-size: 1.6rem;
+        }
+
+        .card h3 {
+            color: var(--secondary);
+            margin: 20px 0 10px;
+            font-size: 1.3rem;
+        }
+
+        .highlight {
+            background-color: var(--light);
+            padding: 15px;
+            border-left: 4px solid var(--secondary);
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .verse-container {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        .verse-number {
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .example {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .summary {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .summary h2 {
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .statement {
+            font-size: 1.4rem;
+            text-align: center;
+            margin: 25px 0;
+            font-weight: bold;
+            padding: 15px;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--dark);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="content-to-pdf">
+        <header>
+            <h1>Righteousness Exalts a Nation</h1>
+            <p class="subtitle"> Perspective on Proverbs 14:34</p>
+            <p class="scripture">"Righteousness exalts a nation, but sin is a reproach to any people."</p>
+        </header>
+
+        <div class="controls">
+            <button class="btn" id="download-pdf">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                    <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                </svg>
+                Download as PDF
+            </button>
+        </div>
+
+        <div class="content">
+            <div class="card">
+                <h2>What Is Righteousness?</h2>
+                <p>Righteousness simply means:</p>
+                <ul>
+                    <li>Doing what is right before God</li>
+                    <li>Living by God's standards</li>
+                    <li>Being honest, just, and morally upright</li>
+                    <li>Choosing obedience over compromise</li>
+                </ul>
+                <div class="highlight">
+                    <strong>Real life meaning:</strong>
+                    <p>Righteousness is when your actions match God's heart -- even when nobody is watching.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>How Righteousness Lifts a Nation</h2>
+                
+                <h3>A. Righteousness builds trust</h3>
+                <p>When people act with integrity, corruption reduces, and life becomes fair.</p>
+                <ul>
+                    <li>Schools become safe</li>
+                    <li>Businesses grow</li>
+                    <li>Leaders become trustworthy</li>
+                </ul>
+                <div class="example">
+                    <strong>Example:</strong>
+                    <p>A country where people don't bribe, steal, or cheat grows faster because there is fairness and justice.</p>
+                </div>
+
+                <h3>B. Righteousness leads to peace</h3>
+                <p>Where there is righteousness, there is less crime, fewer conflicts, and more harmony.</p>
+                <div class="highlight">
+                    <strong>Bible Support:</strong>
+                    <p>Psalm 85:10 -- "Righteousness and peace kiss each other."</p>
+                </div>
+
+                <h3>C. Righteousness brings God's favor</h3>
+                <p>God protects and blesses a nation that honors Him.</p>
+                <div class="example">
+                    <strong>Example:</strong>
+                    <p>Nations that value justice, fairness, and care for the poor experience stability and growth.</p>
+                </div>
+
+                <h3>D. Righteousness inspires leadership</h3>
+                <p>Leaders who fear God make wise decisions.</p>
+                <div class="highlight">
+                    <strong>Bible Support:</strong>
+                    <p>Proverbs 29:2 -- "When the righteous thrive, the people rejoice."</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>How Sin Brings Shame to a Nation</h2>
+                <p>The verse says: "...but sin is a reproach to any people."</p>
+                <p>This means sin brings:</p>
+                <ul>
+                    <li>Corruption</li>
+                    <li>Poverty</li>
+                    <li>Weak leadership</li>
+                    <li>Broken families</li>
+                    <li>Violence</li>
+                    <li>Shame before the world</li>
+                </ul>
+                <div class="example">
+                    <strong>Real-world example:</strong>
+                    <p>Countries ruined by corruption, oppression, tribalism, insecurity -- these are fruits of unrighteousness.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>How We (as Youth) Can Bring Righteousness to Our Nation</h2>
+                
+                <h3>A. Personal Integrity</h3>
+                <p>Be honest in school, at work, in exams, in relationships. Keep your word. Choose truth over shortcuts.</p>
+                <div class="example">
+                    <strong>Example:</strong> "Integrity is doing the right thing even when no one sees."
+                </div>
+
+                <h3>B. Rejecting Corruption Early</h3>
+                <p>Don't normalize shortcuts like:</p>
+                <ul>
+                    <li>Paying for favors</li>
+                    <li>Cheating in exams</li>
+                    <li>Manipulating people</li>
+                </ul>
+                <p>These small sins grow into national corruption.</p>
+
+                <h3>C. Living by God's Word</h3>
+                <div class="highlight">
+                    <p>Psalm 119:9 -- "How can a young person stay on the path of purity? By guarding it according to your word."</p>
+                </div>
+
+                <h3>D. Standing for Justice</h3>
+                <p>Defending:</p>
+                <ul>
+                    <li>The poor</li>
+                    <li>The weak</li>
+                    <li>The voiceless</li>
+                </ul>
+                <p>This is righteousness in action.</p>
+                <div class="highlight">
+                    <strong>Bible Support:</strong>
+                    <p>Micah 6:8 -- "Do justly, love mercy, walk humbly with God."</p>
+                </div>
+
+                <h3>E. Becoming Godly Leaders</h3>
+                <p>Righteousness starts with one youth who chooses integrity. You become:</p>
+                <ul>
+                    <li>A better student</li>
+                    <li>A trustworthy employee</li>
+                    <li>A responsible citizen</li>
+                    <li>A future leader who brings change</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Psalm 92:12-15 - The Flourishing Righteous</h2>
+                
+                <div class="verse-container">
+                    <p><span class="verse-number">12</span> The righteous shall flourish like the palm tree: he shall grow like a cedar in Lebanon.</p>
+                    <p><span class="verse-number">13</span> Those that be planted in the house of the Lord shall flourish in the courts of our God.</p>
+                    <p><span class="verse-number">14</span> They shall still bring forth fruit in old age; they shall be fat and flourishing;</p>
+                    <p><span class="verse-number">15</span> To show that the Lord is upright: he is my rock, and there is no unrighteousness in him.</p>
+                </div>
+
+                <h3>Verse-by-Verse Explanation</h3>
+                
+                <h4>Verse 12 -- "The righteous shall flourish like the palm tree..."</h4>
+                <p><strong>Meaning</strong></p>
+                <p>The palm tree is:</p>
+                <ul>
+                    <li>Strong</li>
+                    <li>Able to survive storms</li>
+                    <li>Always growing upward</li>
+                    <li>Produces fruit even in harsh environments</li>
+                </ul>
+                <div class="example">
+                    <strong>Lesson:</strong> A righteous person may face challenges, but they stand strong, are not easily broken, and keep rising no matter the storm.
+                </div>
+                <div class="example">
+                    <strong>Real-world example:</strong> Palm trees bend but don't break during hurricanes. A righteous person may bend under pressure, but they won't fall.
+                </div>
+
+                <p><strong>"...He shall grow like a cedar in Lebanon."</strong></p>
+                <p>Cedars:</p>
+                <ul>
+                    <li>Grow very tall</li>
+                    <li>Have deep roots</li>
+                    <li>Are long-lasting</li>
+                    <li>Are valuable and used to build palaces and temples</li>
+                </ul>
+                <div class="example">
+                    <strong>Lesson:</strong> Righteousness gives you stability, value, and long-term growth in life. You become someone God can use to build great things.
+                </div>
+
+                <h4>Verse 13 -- "Those planted in the house of the Lord shall flourish..."</h4>
+                <p><strong>Meaning</strong></p>
+                <p>To flourish spiritually, you must stay planted:</p>
+                <ul>
+                    <li>Consistent in God's presence</li>
+                    <li>Connected to church</li>
+                    <li>Rooted in prayer, worship, and the Word</li>
+                </ul>
+                <p>A plant only grows when it stays planted -- not uprooted.</p>
+                <div class="example">
+                    <strong>Youth Application:</strong> Show up. Stay committed. Don't jump from place to place. Growth requires consistency.
+                </div>
+
+                <h4>Verse 14 -- "They shall still bring forth fruit in old age..."</h4>
+                <p><strong>Meaning</strong></p>
+                <p>God does not stop using righteous people. Even when others retire, you continue producing:</p>
+                <ul>
+                    <li>Wisdom</li>
+                    <li>Influence</li>
+                    <li>Testimony</li>
+                    <li>Impact</li>
+                </ul>
+                <p>You don't wither with age -- you get better.</p>
+                <div class="example">
+                    <strong>Real-world analogy:</strong> Like an old mango tree that still gives sweet fruits, a righteous person becomes more valuable as they grow older.
+                </div>
+
+                <h4>Verse 15 -- "To show that the Lord is upright..."</h4>
+                <p><strong>Meaning</strong></p>
+                <p>When the righteous flourish:</p>
+                <ul>
+                    <li>Their life becomes evidence that God is faithful</li>
+                    <li>God's character is revealed through them</li>
+                    <li>People can look at your life and see that God is true and just</li>
+                </ul>
+                <p>Your success becomes a testimony, not for your glory but for God's.</p>
+            </div>
+
+            <div class="summary">
+                <h2>Simple Summary to Teach or Preach</h2>
+                <ul>
+                    <li>Righteousness = doing what is right before God</li>
+                    <li>It lifts a nation, a family, a school, a church, and a person</li>
+                    <li>Sin brings shame, poverty, and destruction</li>
+                    <li>Youth can influence a nation through integrity, justice, and obedience to God</li>
+                </ul>
+                
+                <div class="statement">
+                    "Righteousness builds a nation; sin breaks it. What I choose today determines the future I will live in tomorrow."
+                </div>
+                
+                <h3>Main Themes You Can Teach</h3>
+                <ul>
+                    <li>Righteousness produces stability and long-term success.</li>
+                    <li>Staying planted in God brings flourishing.</li>
+                    <li>God's blessing is lifelong.</li>
+                    <li>The life of the righteous reveals God's faithfulness.</li>
+                </ul>
+                
+                <div class="highlight">
+                    <p><strong>Powerful Short Summary:</strong> "God makes the righteous resilient like palm trees, strong like cedars, fruitful even in old age, and a living testimony of His faithfulness."</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 Shilow Kingdom Youth | Designed for Modern Youth</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('download-pdf').addEventListener('click', function() {
+            const element = document.getElementById('content-to-pdf');
+            
+            // Configure PDF options
+            const options = {
+                margin: 1,
+                filename: 'Righteousness-Exalts-a-Nation.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'cm', format: 'a4', orientation: 'portrait' }
+            };
+            
+            // Generate PDF
+            html2pdf().set(options).from(element).save();
+        });
+    </script>
+</body>
+</html>
